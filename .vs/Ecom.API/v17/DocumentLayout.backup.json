@@ -1,0 +1,258 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Projects\\Ecom.API\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{9BE0C93E-864F-4902-A648-26F7A730CC4F}|Ecom.Service\\Ecom.Service.csproj|d:\\projects\\ecom.api\\ecom.service\\implementations\\addressservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9BE0C93E-864F-4902-A648-26F7A730CC4F}|Ecom.Service\\Ecom.Service.csproj|solutionrelative:ecom.service\\implementations\\addressservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9BE0C93E-864F-4902-A648-26F7A730CC4F}|Ecom.Service\\Ecom.Service.csproj|d:\\projects\\ecom.api\\ecom.service\\interfaces\\iaddressservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9BE0C93E-864F-4902-A648-26F7A730CC4F}|Ecom.Service\\Ecom.Service.csproj|solutionrelative:ecom.service\\interfaces\\iaddressservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{13B379E4-8BF3-45D4-9E53-0C40D2878258}|Ecom.Models\\Ecom.Models.csproj|d:\\projects\\ecom.api\\ecom.models\\dtos\\addressdtos\\addressresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{13B379E4-8BF3-45D4-9E53-0C40D2878258}|Ecom.Models\\Ecom.Models.csproj|solutionrelative:ecom.models\\dtos\\addressdtos\\addressresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{13B379E4-8BF3-45D4-9E53-0C40D2878258}|Ecom.Models\\Ecom.Models.csproj|d:\\projects\\ecom.api\\ecom.models\\dtos\\addressdtos\\addressupdatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{13B379E4-8BF3-45D4-9E53-0C40D2878258}|Ecom.Models\\Ecom.Models.csproj|solutionrelative:ecom.models\\dtos\\addressdtos\\addressupdatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{13B379E4-8BF3-45D4-9E53-0C40D2878258}|Ecom.Models\\Ecom.Models.csproj|d:\\projects\\ecom.api\\ecom.models\\dtos\\addressdtos\\addresscreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{13B379E4-8BF3-45D4-9E53-0C40D2878258}|Ecom.Models\\Ecom.Models.csproj|solutionrelative:ecom.models\\dtos\\addressdtos\\addresscreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AA1C823D-83C5-44AD-8AAB-E77A211C0B0B}|Ecom.Core\\Ecom.Core.csproj|d:\\projects\\ecom.api\\ecom.core\\entities\\address.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AA1C823D-83C5-44AD-8AAB-E77A211C0B0B}|Ecom.Core\\Ecom.Core.csproj|solutionrelative:ecom.core\\entities\\address.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9BE0C93E-864F-4902-A648-26F7A730CC4F}|Ecom.Service\\Ecom.Service.csproj|d:\\projects\\ecom.api\\ecom.service\\implementations\\orderservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9BE0C93E-864F-4902-A648-26F7A730CC4F}|Ecom.Service\\Ecom.Service.csproj|solutionrelative:ecom.service\\implementations\\orderservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9BE0C93E-864F-4902-A648-26F7A730CC4F}|Ecom.Service\\Ecom.Service.csproj|d:\\projects\\ecom.api\\ecom.service\\implementations\\orderitemservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9BE0C93E-864F-4902-A648-26F7A730CC4F}|Ecom.Service\\Ecom.Service.csproj|solutionrelative:ecom.service\\implementations\\orderitemservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AA1C823D-83C5-44AD-8AAB-E77A211C0B0B}|Ecom.Core\\Ecom.Core.csproj|d:\\projects\\ecom.api\\ecom.core\\entities\\orderitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AA1C823D-83C5-44AD-8AAB-E77A211C0B0B}|Ecom.Core\\Ecom.Core.csproj|solutionrelative:ecom.core\\entities\\orderitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AA1C823D-83C5-44AD-8AAB-E77A211C0B0B}|Ecom.Core\\Ecom.Core.csproj|d:\\projects\\ecom.api\\ecom.core\\entities\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AA1C823D-83C5-44AD-8AAB-E77A211C0B0B}|Ecom.Core\\Ecom.Core.csproj|solutionrelative:ecom.core\\entities\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9BE0C93E-864F-4902-A648-26F7A730CC4F}|Ecom.Service\\Ecom.Service.csproj|d:\\projects\\ecom.api\\ecom.service\\interfaces\\iorderitemservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9BE0C93E-864F-4902-A648-26F7A730CC4F}|Ecom.Service\\Ecom.Service.csproj|solutionrelative:ecom.service\\interfaces\\iorderitemservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{13B379E4-8BF3-45D4-9E53-0C40D2878258}|Ecom.Models\\Ecom.Models.csproj|d:\\projects\\ecom.api\\ecom.models\\dtos\\orderitemdtos\\orderitemupdatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{13B379E4-8BF3-45D4-9E53-0C40D2878258}|Ecom.Models\\Ecom.Models.csproj|solutionrelative:ecom.models\\dtos\\orderitemdtos\\orderitemupdatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{13B379E4-8BF3-45D4-9E53-0C40D2878258}|Ecom.Models\\Ecom.Models.csproj|d:\\projects\\ecom.api\\ecom.models\\dtos\\orderitemdtos\\orderitemcreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{13B379E4-8BF3-45D4-9E53-0C40D2878258}|Ecom.Models\\Ecom.Models.csproj|solutionrelative:ecom.models\\dtos\\orderitemdtos\\orderitemcreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{13B379E4-8BF3-45D4-9E53-0C40D2878258}|Ecom.Models\\Ecom.Models.csproj|d:\\projects\\ecom.api\\ecom.models\\dtos\\orderdtos\\ordercreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{13B379E4-8BF3-45D4-9E53-0C40D2878258}|Ecom.Models\\Ecom.Models.csproj|solutionrelative:ecom.models\\dtos\\orderdtos\\ordercreatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AddressService.cs",
+              "DocumentMoniker": "D:\\Projects\\Ecom.API\\Ecom.Service\\Implementations\\AddressService.cs",
+              "RelativeDocumentMoniker": "Ecom.Service\\Implementations\\AddressService.cs",
+              "ToolTip": "D:\\Projects\\Ecom.API\\Ecom.Service\\Implementations\\AddressService.cs",
+              "RelativeToolTip": "Ecom.Service\\Implementations\\AddressService.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAcwBQAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-08T16:21:50.325Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "IAddressService.cs",
+              "DocumentMoniker": "D:\\Projects\\Ecom.API\\Ecom.Service\\Interfaces\\IAddressService.cs",
+              "RelativeDocumentMoniker": "Ecom.Service\\Interfaces\\IAddressService.cs",
+              "ToolTip": "D:\\Projects\\Ecom.API\\Ecom.Service\\Interfaces\\IAddressService.cs",
+              "RelativeToolTip": "Ecom.Service\\Interfaces\\IAddressService.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAA8wBAAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-08T16:21:07.123Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AddressResponseDTO.cs",
+              "DocumentMoniker": "D:\\Projects\\Ecom.API\\Ecom.Models\\DTOs\\AddressDTOs\\AddressResponseDTO.cs",
+              "RelativeDocumentMoniker": "Ecom.Models\\DTOs\\AddressDTOs\\AddressResponseDTO.cs",
+              "ToolTip": "D:\\Projects\\Ecom.API\\Ecom.Models\\DTOs\\AddressDTOs\\AddressResponseDTO.cs",
+              "RelativeToolTip": "Ecom.Models\\DTOs\\AddressDTOs\\AddressResponseDTO.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAmwBUAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-08T16:08:22.394Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AddressUpdateDTO.cs",
+              "DocumentMoniker": "D:\\Projects\\Ecom.API\\Ecom.Models\\DTOs\\AddressDTOs\\AddressUpdateDTO.cs",
+              "RelativeDocumentMoniker": "Ecom.Models\\DTOs\\AddressDTOs\\AddressUpdateDTO.cs",
+              "ToolTip": "D:\\Projects\\Ecom.API\\Ecom.Models\\DTOs\\AddressDTOs\\AddressUpdateDTO.cs",
+              "RelativeToolTip": "Ecom.Models\\DTOs\\AddressDTOs\\AddressUpdateDTO.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAA8wBEAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-08T16:03:00.585Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AddressCreateDTO.cs",
+              "DocumentMoniker": "D:\\Projects\\Ecom.API\\Ecom.Models\\DTOs\\AddressDTOs\\AddressCreateDTO.cs",
+              "RelativeDocumentMoniker": "Ecom.Models\\DTOs\\AddressDTOs\\AddressCreateDTO.cs",
+              "ToolTip": "D:\\Projects\\Ecom.API\\Ecom.Models\\DTOs\\AddressDTOs\\AddressCreateDTO.cs",
+              "RelativeToolTip": "Ecom.Models\\DTOs\\AddressDTOs\\AddressCreateDTO.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAxwBEAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-08T16:02:05.851Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Address.cs",
+              "DocumentMoniker": "D:\\Projects\\Ecom.API\\Ecom.Core\\Entities\\Address.cs",
+              "RelativeDocumentMoniker": "Ecom.Core\\Entities\\Address.cs",
+              "ToolTip": "D:\\Projects\\Ecom.API\\Ecom.Core\\Entities\\Address.cs",
+              "RelativeToolTip": "Ecom.Core\\Entities\\Address.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAswAsAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-08T14:50:55.617Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "IOrderItemService.cs",
+              "DocumentMoniker": "D:\\Projects\\Ecom.API\\Ecom.Service\\Interfaces\\IOrderItemService.cs",
+              "RelativeDocumentMoniker": "Ecom.Service\\Interfaces\\IOrderItemService.cs",
+              "ToolTip": "D:\\Projects\\Ecom.API\\Ecom.Service\\Interfaces\\IOrderItemService.cs",
+              "RelativeToolTip": "Ecom.Service\\Interfaces\\IOrderItemService.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAA4AAABJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-08T14:40:19.924Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "OrderItemUpdateDTO.cs",
+              "DocumentMoniker": "D:\\Projects\\Ecom.API\\Ecom.Models\\DTOs\\OrderItemDTOs\\OrderItemUpdateDTO.cs",
+              "RelativeDocumentMoniker": "Ecom.Models\\DTOs\\OrderItemDTOs\\OrderItemUpdateDTO.cs",
+              "ToolTip": "D:\\Projects\\Ecom.API\\Ecom.Models\\DTOs\\OrderItemDTOs\\OrderItemUpdateDTO.cs",
+              "RelativeToolTip": "Ecom.Models\\DTOs\\OrderItemDTOs\\OrderItemUpdateDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-08T14:38:15.588Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "OrderItem.cs",
+              "DocumentMoniker": "D:\\Projects\\Ecom.API\\Ecom.Core\\Entities\\OrderItem.cs",
+              "RelativeDocumentMoniker": "Ecom.Core\\Entities\\OrderItem.cs",
+              "ToolTip": "D:\\Projects\\Ecom.API\\Ecom.Core\\Entities\\OrderItem.cs",
+              "RelativeToolTip": "Ecom.Core\\Entities\\OrderItem.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAxwAsAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-08T14:31:35.172Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Order.cs",
+              "DocumentMoniker": "D:\\Projects\\Ecom.API\\Ecom.Core\\Entities\\Order.cs",
+              "RelativeDocumentMoniker": "Ecom.Core\\Entities\\Order.cs",
+              "ToolTip": "D:\\Projects\\Ecom.API\\Ecom.Core\\Entities\\Order.cs",
+              "RelativeToolTip": "Ecom.Core\\Entities\\Order.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAA4wAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-08T14:30:44.17Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "OrderItemService.cs",
+              "DocumentMoniker": "D:\\Projects\\Ecom.API\\Ecom.Service\\Implementations\\OrderItemService.cs",
+              "RelativeDocumentMoniker": "Ecom.Service\\Implementations\\OrderItemService.cs",
+              "ToolTip": "D:\\Projects\\Ecom.API\\Ecom.Service\\Implementations\\OrderItemService.cs",
+              "RelativeToolTip": "Ecom.Service\\Implementations\\OrderItemService.cs",
+              "ViewState": "AgIAADQAAAAAAAAAAAAwwE8AAABWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-08T14:17:08.14Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "OrderService.cs",
+              "DocumentMoniker": "D:\\Projects\\Ecom.API\\Ecom.Service\\Implementations\\OrderService.cs",
+              "RelativeDocumentMoniker": "Ecom.Service\\Implementations\\OrderService.cs",
+              "ToolTip": "D:\\Projects\\Ecom.API\\Ecom.Service\\Implementations\\OrderService.cs",
+              "RelativeToolTip": "Ecom.Service\\Implementations\\OrderService.cs",
+              "ViewState": "AgIAAIkAAAAAAAAAAAAmwIgAAABKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-08T14:16:57.609Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "OrderItemCreateDTO.cs",
+              "DocumentMoniker": "D:\\Projects\\Ecom.API\\Ecom.Models\\DTOs\\OrderItemDTOs\\OrderItemCreateDTO.cs",
+              "RelativeDocumentMoniker": "Ecom.Models\\DTOs\\OrderItemDTOs\\OrderItemCreateDTO.cs",
+              "ToolTip": "D:\\Projects\\Ecom.API\\Ecom.Models\\DTOs\\OrderItemDTOs\\OrderItemCreateDTO.cs",
+              "RelativeToolTip": "Ecom.Models\\DTOs\\OrderItemDTOs\\OrderItemCreateDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-08T14:36:09.504Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "OrderCreateDTO.cs",
+              "DocumentMoniker": "D:\\Projects\\Ecom.API\\Ecom.Models\\DTOs\\OrderDTOs\\OrderCreateDTO.cs",
+              "RelativeDocumentMoniker": "Ecom.Models\\DTOs\\OrderDTOs\\OrderCreateDTO.cs",
+              "ToolTip": "D:\\Projects\\Ecom.API\\Ecom.Models\\DTOs\\OrderDTOs\\OrderCreateDTO.cs",
+              "RelativeToolTip": "Ecom.Models\\DTOs\\OrderDTOs\\OrderCreateDTO.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAwAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-08T14:18:35.74Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
