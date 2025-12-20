@@ -9,3 +9,5 @@ D:\Projects\Ecom.API\Ecom.Models\obj\Debug\net9.0\Ecom.Models.dll
 D:\Projects\Ecom.API\Ecom.Models\obj\Debug\net9.0\refint\Ecom.Models.dll
 D:\Projects\Ecom.API\Ecom.Models\obj\Debug\net9.0\Ecom.Models.pdb
 D:\Projects\Ecom.API\Ecom.Models\obj\Debug\net9.0\ref\Ecom.Models.dll
+D:\Projects\Ecom.API\Ecom.Models\obj\Debug\net9.0\Ecom.Models.sourcelink.json
+D:\Projects\Ecom.API\Ecom.Models\obj\Debug\net9.0\Ecom.Models.csproj.AssemblyReference.cache

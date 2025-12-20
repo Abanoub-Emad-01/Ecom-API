@@ -31,6 +31,7 @@ namespace Ecom.Infrastructure.UnitOfWork
         public IProductCategoryRepository ProductCategories { get; }
         public IProductImageRepository ProductImages { get; }
         public IProductVariantRepository ProductVariants { get; }
+        public IReviewRepository ReviewRepository { get; }
 
         public IUserRepository Users => throw new NotImplementedException();
 
@@ -53,6 +54,7 @@ namespace Ecom.Infrastructure.UnitOfWork
             ProductCategories = new ProductCategoryRepository(_context);
             ProductImages = new ProductImageRepository(_context);
             ProductVariants = new ProductVariantRepository(_context);
+            Reviews = new ReviewRepository(_context);
 
         }
 

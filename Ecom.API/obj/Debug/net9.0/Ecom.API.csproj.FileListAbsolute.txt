@@ -11,7 +11,6 @@ D:\Projects\Ecom.API\Ecom.API\bin\Debug\net9.0\Azure.Identity.dll
 D:\Projects\Ecom.API\Ecom.API\bin\Debug\net9.0\Microsoft.AspNetCore.Cryptography.Internal.dll
 D:\Projects\Ecom.API\Ecom.API\bin\Debug\net9.0\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
 D:\Projects\Ecom.API\Ecom.API\bin\Debug\net9.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
-D:\Projects\Ecom.API\Ecom.API\bin\Debug\net9.0\Microsoft.AspNetCore.OpenApi.dll
 D:\Projects\Ecom.API\Ecom.API\bin\Debug\net9.0\Microsoft.Bcl.AsyncInterfaces.dll
 D:\Projects\Ecom.API\Ecom.API\bin\Debug\net9.0\Microsoft.Data.SqlClient.dll
 D:\Projects\Ecom.API\Ecom.API\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.dll
@@ -76,7 +75,6 @@ D:\Projects\Ecom.API\Ecom.API\obj\Debug\net9.0\Ecom.API.GeneratedMSBuildEditorCo
 D:\Projects\Ecom.API\Ecom.API\obj\Debug\net9.0\Ecom.API.AssemblyInfoInputs.cache
 D:\Projects\Ecom.API\Ecom.API\obj\Debug\net9.0\Ecom.API.AssemblyInfo.cs
 D:\Projects\Ecom.API\Ecom.API\obj\Debug\net9.0\Ecom.API.csproj.CoreCompileInputs.cache
-D:\Projects\Ecom.API\Ecom.API\obj\Debug\net9.0\Ecom.API.MvcApplicationPartsAssemblyInfo.cs
 D:\Projects\Ecom.API\Ecom.API\obj\Debug\net9.0\Ecom.API.MvcApplicationPartsAssemblyInfo.cache
 D:\Projects\Ecom.API\Ecom.API\obj\Debug\net9.0\scopedcss\bundle\Ecom.API.styles.css
 D:\Projects\Ecom.API\Ecom.API\obj\Debug\net9.0\staticwebassets.build.json
@@ -179,3 +177,11 @@ D:\Projects\Ecom.API\Ecom.API\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.Wo
 D:\Projects\Ecom.API\Ecom.API\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
 D:\Projects\Ecom.API\Ecom.API\bin\Debug\net9.0\Castle.Core.dll
 D:\Projects\Ecom.API\Ecom.API\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Proxies.dll
+D:\Projects\Ecom.API\Ecom.API\obj\Debug\net9.0\Ecom.API.sourcelink.json
+D:\Projects\Ecom.API\Ecom.API\bin\Debug\net9.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\Projects\Ecom.API\Ecom.API\bin\Debug\net9.0\Microsoft.AspNetCore.Server.Kestrel.Https.dll
+D:\Projects\Ecom.API\Ecom.API\bin\Debug\net9.0\Microsoft.AspNetCore.Server.Kestrel.Transport.Abstractions.dll
+D:\Projects\Ecom.API\Ecom.API\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+D:\Projects\Ecom.API\Ecom.API\obj\Debug\net9.0\Ecom.API.MvcApplicationPartsAssemblyInfo.cs
+D:\Projects\Ecom.API\Ecom.API\bin\Debug\net9.0\Swashbuckle.AspNetCore.Swagger.dll
+D:\Projects\Ecom.API\Ecom.API\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerGen.dll

@@ -17,3 +17,4 @@ D:\Projects\Ecom.API\Ecom.Service\obj\Debug\net9.0\Ecom.Service.dll
 D:\Projects\Ecom.API\Ecom.Service\obj\Debug\net9.0\refint\Ecom.Service.dll
 D:\Projects\Ecom.API\Ecom.Service\obj\Debug\net9.0\Ecom.Service.pdb
 D:\Projects\Ecom.API\Ecom.Service\obj\Debug\net9.0\ref\Ecom.Service.dll
+D:\Projects\Ecom.API\Ecom.Service\obj\Debug\net9.0\Ecom.Service.sourcelink.json

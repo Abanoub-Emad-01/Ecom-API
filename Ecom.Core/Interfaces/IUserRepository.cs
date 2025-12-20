@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Ecom.Core.Interfaces
 {
-    public interface IUserRepository : IGenericRepository<User>
+    public interface IUserRepository : IGenericRepository<ApplicationUser>
     {
     }
 }

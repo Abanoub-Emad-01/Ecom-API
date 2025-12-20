@@ -11,7 +11,7 @@ namespace Ecom.Core.Entities
     {
         public int Id { get; set; }
         public int UserId { get; set; }
-        public virtual User User { get; set; } = null!;
+        public virtual ApplicationUser User { get; set; } = null!;
 
         public string AddressLine1 { get; set; } = null!;
         public string? AddressLine2 { get; set; }

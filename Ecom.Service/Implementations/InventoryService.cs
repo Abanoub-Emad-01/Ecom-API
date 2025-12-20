@@ -55,6 +55,24 @@ namespace Ecom.Service.Implementations
                 };
         }
 
+        public async Task<IEnumerable<InventoryResponseDTO>> GetByProductIdAsync(int productId)
+        {
+            var inventories = await _unitOfWork.Inventories
+                .FindAsync(i => i.ProductId == productId);
+
+            return inventories.Select(i => new InventoryResponseDTO
+            {
+                Id = i.Id,
+                ProductId = i.ProductId,
+                VariantId = i.VariantId,
+                Quantity = i.Quantity,
+                Reserved = i.Reserved,
+                Warehouse = i.Warehouse,
+                UpdatedAt = i.UpdatedAt,
+                ProductName = i.Product?.Name
+            });
+        }
+
 
         public async Task<InventoryResponseDTO> CreateAsync(InventoryCreateDTO dto)
         {

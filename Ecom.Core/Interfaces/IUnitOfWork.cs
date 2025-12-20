@@ -23,6 +23,7 @@ namespace Ecom.Core.Interfaces
         IProductImageRepository ProductImages { get; }
         IProductVariantRepository ProductVariants { get; }
         IPaymentRepository Payments { get; }
+        IAddressRepository Addresses { get; }
         Task<int> SaveChangesAsync();
     }
 }

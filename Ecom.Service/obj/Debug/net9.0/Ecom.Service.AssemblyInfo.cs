@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Ecom.Service")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8475c0040abd0b501b91592456bbbcef27e9c01d")]
 [assembly: System.Reflection.AssemblyProductAttribute("Ecom.Service")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Ecom.Service")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

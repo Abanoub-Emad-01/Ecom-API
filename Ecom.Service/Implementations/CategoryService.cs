@@ -71,6 +71,8 @@ namespace Ecom.Service.Implementations
 
             category.Name = dto.Name;
             category.Description = dto.Description;
+            category.UpdatedAt = DateTime.UtcNow;
+            category.IsActive = dto.IsActive;
 
             _unitOfWork.Categories.Update(category);
             await _unitOfWork.SaveChangesAsync();
@@ -79,7 +81,9 @@ namespace Ecom.Service.Implementations
             {
                 Id = category.Id,
                 Name = category.Name,
-                Description = category.Description
+                Description = category.Description,
+                IsActive = category.IsActive,
+                CreatedAt = category.CreatedAt
             };
         }
 

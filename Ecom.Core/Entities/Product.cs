@@ -22,10 +22,10 @@ namespace Ecom.Core.Entities
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime? UpdatedAt { get; set; }
         public bool IsDeleted { get; set; } = false;
-
         public virtual ICollection<ProductImage> ProductImages { get; set; }
         public virtual ICollection<ProductVariant> ProductVariants { get; set; }
         public virtual ICollection<ProductCategory> ProductCategories { get; set; }
+
         public virtual ICollection<OrderItem> OrderItems { get; set; }
         public virtual ICollection<Review> Reviews { get; set; }
         public virtual ICollection<CartItem> CartItems { get; set; }

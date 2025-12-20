@@ -1,17 +1,17 @@
 ﻿using Ecom.Core.Entities;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
+using System.Threading.Tasks; 
 
 namespace Ecom.Infrastructure.Data
 {
-    public class EcomDbContext : DbContext
+    public class EcomDbContext : IdentityDbContext<ApplicationUser>
     {
         public EcomDbContext(DbContextOptions<EcomDbContext> options) : base(options) { }
-        public DbSet<User> Users { get; set; } = null!;
         public DbSet<Address> Addresses { get; set; } = null!;
 
         public DbSet<Category> Categories { get; set; } = null!;

@@ -9,5 +9,7 @@ namespace Ecom.Core.Interfaces
 {
     public interface IOrderRepository : IGenericRepository<Order>
     {
+        Task<Order?> GetOrderWithItemsAsync(int id);
+        Task<IEnumerable<Order>> GetAllOrdersWithItemsAsync();
     }
 }

@@ -9,7 +9,6 @@ namespace Ecom.Core.Entities
 {
     public class ProductCategory
     {
-        [Key]
         public int ProductId { get; set; }
         public virtual Product Product { get; set; } = null!;
 

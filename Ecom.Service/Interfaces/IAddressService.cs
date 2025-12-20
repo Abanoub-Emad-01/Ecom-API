@@ -11,7 +11,7 @@ namespace Ecom.Service.Interfaces
     {
         Task<IEnumerable<AddressResponseDTO>> GetAllAsync();
         Task<AddressResponseDTO?> GetByIdAsync(int id);
-        Task<IEnumerable<AddressResponseDTO>> GetAddressesByUserIdAsync(int userId);
+        Task<AddressResponseDTO> GetAddressesByUserIdAsync(int userId);
         Task<AddressResponseDTO> CreateAsync(AddressCreateDTO dto);
         Task<AddressResponseDTO?> UpdateAsync(int id, AddressUpdateDTO dto);
         Task<bool> DeleteAsync(int id);
