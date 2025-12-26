@@ -25,11 +25,13 @@ namespace Ecom.Infrastructure.Repositories
                 .ThenInclude(i => i.Product)
                 .FirstOrDefaultAsync(o => o.Id == id);
         }
-        public async Task<IEnumerable<Order>> GetAllOrdersWithItemsAsync()
+        public async Task<IEnumerable<Order>> GetOrdersWithDetailsAsync()
         {
             return await _context.Orders
+                .Include(o => o.User)
                 .Include(o => o.OrderItems)
-                .ThenInclude(i => i.Product)
+                .ThenInclude(oi => oi.Product)
+                .AsNoTracking()
                 .ToListAsync();
         }
     }

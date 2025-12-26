@@ -10,8 +10,8 @@ namespace Ecom.Service.Interfaces
 {
     public interface IAccountService
     {
-        Task<RegisterResponseDTO> RegisterAsync(RegisterRequestDTO dto);
-        Task<LoginResponseDTO> LoginAsync(LoginRequestDTO dto);
+        Task<RegisterResponseDTO?> RegisterAsync(RegisterRequestDTO dto);
+        Task<LoginResponseDTO?> LoginAsync(LoginRequestDTO dto);
 
     }
 }

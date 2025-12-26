@@ -182,6 +182,6 @@ D:\Projects\Ecom.API\Ecom.API\bin\Debug\net9.0\Microsoft.AspNetCore.Authenticati
 D:\Projects\Ecom.API\Ecom.API\bin\Debug\net9.0\Microsoft.AspNetCore.Server.Kestrel.Https.dll
 D:\Projects\Ecom.API\Ecom.API\bin\Debug\net9.0\Microsoft.AspNetCore.Server.Kestrel.Transport.Abstractions.dll
 D:\Projects\Ecom.API\Ecom.API\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerUI.dll
-D:\Projects\Ecom.API\Ecom.API\obj\Debug\net9.0\Ecom.API.MvcApplicationPartsAssemblyInfo.cs
 D:\Projects\Ecom.API\Ecom.API\bin\Debug\net9.0\Swashbuckle.AspNetCore.Swagger.dll
 D:\Projects\Ecom.API\Ecom.API\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+D:\Projects\Ecom.API\Ecom.API\obj\Debug\net9.0\Ecom.API.MvcApplicationPartsAssemblyInfo.cs

@@ -50,16 +50,26 @@ namespace Ecom.API.Controllers
         public async Task<IActionResult> Create(CreateProductVariantDTO dto)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+                return BadRequest(new
+                {
+                    errors = ModelState.Values.SelectMany(x => x.Errors).Select(e => e.ErrorMessage)
+                });
 
             var createdVariant = await _productVariantService.CreateAsync(dto);
 
             return CreatedAtAction(nameof(GetById), new { id = createdVariant.Id }, createdVariant);
+
         }
 
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, UpdateProductVariantDTO dto)
         {
+            if (!ModelState.IsValid)
+                return BadRequest(new
+                {
+                    errors = ModelState.Values.SelectMany(x => x.Errors).Select(e => e.ErrorMessage)
+                });
+
             var updatedVariant = await _productVariantService.UpdateAsync(id, dto);
 
             if (updatedVariant == null)

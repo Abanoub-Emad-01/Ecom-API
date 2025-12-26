@@ -3,6 +3,7 @@ using Ecom.Core.Interfaces;
 using Ecom.Models.DTOs.OrderDTOs;
 using Ecom.Models.DTOs.OrderItemDTOs;
 using Ecom.Service.Interfaces;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,7 +23,10 @@ namespace Ecom.Service.Implementations
 
         public async Task<IEnumerable<OrderResponseDTO>> GetAllOrdersAsync()
         {
-            var orders = await _unitOfWork.Orders.GetAllAsync();
+            var orders = await _unitOfWork.Orders.GetOrdersWithDetailsAsync();
+
+
+
 
             return orders.Select(o => new OrderResponseDTO
             {
@@ -82,7 +86,8 @@ namespace Ecom.Service.Implementations
 
         public async Task<OrderResponseDTO> CreateOrderAsync(OrderCreateDTO dto_order)
         {
-           var N_order = new Order
+            var product = await _unitOfWork.Products.GetByIdAsync(dto_order.Items.First().ProductId);
+            var N_order = new Order
            {
                UserId = dto_order.UserId,
                OrderNumber = $"ORD-{Guid.NewGuid().ToString().Substring(0, 8).ToUpper()}",
@@ -98,7 +103,8 @@ namespace Ecom.Service.Implementations
                    ProductId = i.ProductId,
                    Quantity = i.Quantity,
                    UnitPrice = i.UnitPrice,
-                   TotalPrice = i.Quantity * i.UnitPrice
+                   TotalPrice = i.Quantity * i.UnitPrice,
+                   ProductName = product.Name
                }).ToList()
            };
             await _unitOfWork.Orders.AddAsync(N_order);
@@ -120,7 +126,8 @@ namespace Ecom.Service.Implementations
                     ProductId = i.ProductId,
                     Quantity = i.Quantity,
                     UnitPrice = i.UnitPrice,
-                    TotalPrice = i.TotalPrice
+                    TotalPrice = i.TotalPrice,
+                    ProductName = i.ProductName
                 }).ToList()
             };
         }

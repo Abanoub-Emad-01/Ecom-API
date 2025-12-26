@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Hosting;
 using Ecom.Models.DTOs.ProductImageDTOs;
 using Ecom.Core.Entities;
+using Microsoft.Extensions.Configuration;
 
 
 namespace Ecom.Service.Implementations
@@ -17,10 +18,10 @@ namespace Ecom.Service.Implementations
         private readonly IUnitOfWork _unitOfWork;
         private readonly string _imageFolderPath;
 
-        public ProductImageService(IUnitOfWork unitOfWork, string imageFolderPath)
+        public ProductImageService(IUnitOfWork unitOfWork, IConfiguration config)
         {
             _unitOfWork = unitOfWork;
-            _imageFolderPath = imageFolderPath;
+            _imageFolderPath = config["AppSettings:ImageFolderPath"];
         }
 
         public async Task<IEnumerable<ProductImageResponseDTO>> GetAllAsync()

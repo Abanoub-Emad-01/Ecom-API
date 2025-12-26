@@ -4,6 +4,10 @@ using Ecom.Infrastructure.Data;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
+using Ecom.API.Middlewares;
 
 
 namespace Ecom.API
@@ -33,8 +37,29 @@ namespace Ecom.API
             builder.Services.AddOpenApi();
             
             builder.Services.AddApplicationServices(builder.Configuration);
-           
             
+            builder.Services.AddAuthentication(options =>
+            {
+                options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+                options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+            }).AddJwtBearer(options =>
+             {
+                 options.TokenValidationParameters = new TokenValidationParameters
+                 {
+                     ValidateIssuer = true,
+                     ValidateAudience = true,
+                     ValidateLifetime = true,
+                     ValidateIssuerSigningKey = true,
+
+                     ValidIssuer = builder.Configuration["JWT:Issuer"],
+                     ValidAudience = builder.Configuration["JWT:Audience"],
+
+                     IssuerSigningKey = new SymmetricSecurityKey(
+                         Encoding.UTF8.GetBytes(builder.Configuration["JWT:Key"])
+                     )
+                 };
+             });
+
 
 
             var app = builder.Build();
@@ -50,8 +75,11 @@ namespace Ecom.API
                 });
             }
 
+
+            app.UseMiddleware<ExceptionMiddleware>();
             app.UseHttpsRedirection();
-            
+
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapControllers();

@@ -18,7 +18,7 @@ namespace Ecom.Infrastructure.UnitOfWork
 
         public ICategoryRepository Categories { get; }
         public IProductRepository Products { get; }
-        public IUserRepository User { get; }
+        public IUserRepository Users { get; }
         public IOrderRepository Orders { get; }
         public IOrderItemRepository OrderItems { get; }
         public ICartRepository Carts { get; }
@@ -33,15 +33,13 @@ namespace Ecom.Infrastructure.UnitOfWork
         public IProductVariantRepository ProductVariants { get; }
         public IReviewRepository ReviewRepository { get; }
 
-        public IUserRepository Users => throw new NotImplementedException();
-
         public UnitOfWork(EcomDbContext context)
         {
             _context = context;
 
             Categories = new CategoryRepository(_context);
             Products = new ProductRepository(_context);
-            User = new UserRepository(_context);
+            Users = new UserRepository(_context);
             Orders = new OrderRepository(_context);
             OrderItems = new OrderItemRepository(_context);
             Carts = new CartRepository(_context);

@@ -33,13 +33,24 @@ namespace Ecom.API.Controllers
         public async Task<IActionResult> Create(UserCreateDTO dto)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+                return BadRequest(new
+                {
+                    errors = ModelState.Values.SelectMany(x => x.Errors).Select(e => e.ErrorMessage)
+                });
+
             var N_user = await _userService.CreateAsync(dto);
             return CreatedAtAction(nameof(GetById), new { id = N_user.Id }, N_user);
+
         }
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, UserUpdateDTO dto)
         {
+            if (!ModelState.IsValid)
+                return BadRequest(new
+                {
+                    errors = ModelState.Values.SelectMany(x => x.Errors).Select(e => e.ErrorMessage)
+                });
+
             var updatedUser = await _userService.UpdateAsync(id, dto);
             if (updatedUser == null)
                 return NotFound(new { Message = "User not found" });

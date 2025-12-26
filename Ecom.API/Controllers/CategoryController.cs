@@ -1,5 +1,6 @@
 ﻿using Ecom.Models.DTOs.CategoryDTOs;
 using Ecom.Service.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -38,7 +39,10 @@ namespace Ecom.API.Controllers
         public async Task<IActionResult> Create(CategoryCreateDTO dto)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+                return BadRequest(new
+                {
+                    errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage)
+                });
 
             var createdCategory = await _categoryService.CreateAsync(dto);
 
@@ -48,7 +52,16 @@ namespace Ecom.API.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, CategoryUpdateDTO dto)
         {
+            if (!ModelState.IsValid)
+                return BadRequest(new
+                {
+                    errors = ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage)
+                });
+
             var updatedCategory = await _categoryService.UpdateAsync(id, dto);
+
             if (updatedCategory == null)
                 return NotFound(new { Message = "Category not found" });
 

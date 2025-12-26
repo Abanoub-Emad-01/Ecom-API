@@ -24,6 +24,8 @@ namespace Ecom.Infrastructure.Configurations
                    .WithMany(c => c.ProductCategories)
                    .HasForeignKey(pc => pc.CategoryId)
                    .OnDelete(DeleteBehavior.Cascade);
+        
+
         }
     }
 }

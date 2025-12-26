@@ -33,13 +33,23 @@ namespace Ecom.API.Controllers
         public async Task<IActionResult> Create(OrderItemCreateDTO dto)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+                return BadRequest(new
+                {
+                    errors = ModelState.Values.SelectMany(x => x.Errors).Select(e => e.ErrorMessage)
+                });
+
             var N_orderItem = await _orderItemService.CreateAsync(dto);
             return CreatedAtAction(nameof(GetById), new { id = N_orderItem.Id }, N_orderItem);
         }
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, OrderItemUpdateDTO dto)
         {
+            if (!ModelState.IsValid)
+                return BadRequest(new
+                {
+                    errors = ModelState.Values.SelectMany(x => x.Errors).Select(e => e.ErrorMessage)
+                });
+
             var updatedOrderItem = await _orderItemService.UpdateAsync(id, dto);
             if (updatedOrderItem == null)
                 return NotFound(new { Message = "OrderItem not found" });

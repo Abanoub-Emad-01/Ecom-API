@@ -53,13 +53,14 @@ namespace Ecom.Service.Implementations
 
         public async Task<OrderItemResponseDTO> CreateAsync(OrderItemCreateDTO dto)
         {
+            var product = await _unitOfWork.Products.GetByIdAsync(dto.ProductId);////////////
             var N_item = new OrderItem
             {
-                OrderId = dto.OrderId,
                 ProductId = dto.ProductId,
                 Quantity = dto.Quantity,
                 UnitPrice = dto.UnitPrice,
-                TotalPrice = dto.Quantity * dto.UnitPrice
+                TotalPrice = dto.Quantity * dto.UnitPrice,
+                ProductName = product.Name ////////////////////////
             };
 
             await _unitOfWork.OrderItems.AddAsync(N_item);

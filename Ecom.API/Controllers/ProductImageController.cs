@@ -37,11 +37,17 @@ namespace Ecom.API.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(ProductImageCreateDTO dto)
         {
-            if(!ModelState.IsValid)
-                return BadRequest(ModelState);
+            if (!ModelState.IsValid)
+                return BadRequest(new
+                {
+                    errors = ModelState.Values
+                        .SelectMany(x => x.Errors)
+                        .Select(e => e.ErrorMessage)
+                });
 
             var N_Image = await _productImageService.CreateAsync(dto);
             return CreatedAtAction(nameof(GetById), new { id = N_Image.Id }, N_Image);
+
 
         }
 
@@ -55,6 +61,12 @@ namespace Ecom.API.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, ProductImageUpdateDTO dto)
         {
+            if (!ModelState.IsValid)
+                return BadRequest(new
+                {
+                    errors = ModelState.Values.SelectMany(x => x.Errors).Select(e => e.ErrorMessage)
+                });
+
             var UpdatedImage = await _productImageService.UpdateAsync(id, dto);
 
             if (UpdatedImage == null)

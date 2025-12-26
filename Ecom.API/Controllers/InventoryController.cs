@@ -49,7 +49,10 @@ namespace Ecom.API.Controllers
         public async Task<IActionResult> Create([FromBody] InventoryCreateDTO dto)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+                return BadRequest(new
+                {
+                    errors = ModelState.Values.SelectMany(x => x.Errors).Select(e => e.ErrorMessage)
+                });
 
             var createdInventory = await _inventoryService.CreateAsync(dto);
 
@@ -60,12 +63,15 @@ namespace Ecom.API.Controllers
         public async Task<IActionResult> Update(int id, [FromBody] InventoryUpdateDTO dto)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+                return BadRequest(new
+                {
+                    errors = ModelState.Values.SelectMany(x => x.Errors).Select(e => e.ErrorMessage)
+                });
 
             var updatedInventory = await _inventoryService.UpdateAsync(id, dto);
 
             if (updatedInventory == null)
-                return NotFound($"Inventory With ID {id} IS Not Found");
+                return NotFound(new { Message = $"Inventory With ID {id} IS Not Found" });
 
             return Ok(updatedInventory);
         }

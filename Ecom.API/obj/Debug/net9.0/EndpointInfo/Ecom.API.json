@@ -6,6 +6,68 @@
     "version": "v1"
   },
   "paths": {
+    "/api/Account/register": {
+      "post": {
+        "tags": [
+          "Account"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequestDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequestDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequestDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Account/login": {
+      "post": {
+        "tags": [
+          "Account"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequestDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequestDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequestDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/Address": {
       "get": {
         "tags": [
@@ -1308,7 +1370,10 @@
           {
             "name": "ProductId",
             "in": "query",
+            "required": true,
             "schema": {
+              "maximum": 2147483647,
+              "minimum": 1,
               "type": "integer",
               "format": "int32"
             }
@@ -1324,6 +1389,8 @@
             "name": "SortOrder",
             "in": "query",
             "schema": {
+              "maximum": 2147483647,
+              "minimum": 0,
               "type": "integer",
               "format": "int32"
             }
@@ -1333,6 +1400,9 @@
           "content": {
             "multipart/form-data": {
               "schema": {
+                "required": [
+                  "ImageFile"
+                ],
                 "type": "object",
                 "properties": {
                   "ImageFile": {
@@ -1759,6 +1829,131 @@
         }
       }
     },
+    "/api/User": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserCreateDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserCreateDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserCreateDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/User/{id}": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "User"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserUpdateDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserUpdateDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserUpdateDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "User"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/WeatherForecast": {
       "get": {
         "tags": [
@@ -1802,33 +1997,50 @@
   "components": {
     "schemas": {
       "AddressCreateDTO": {
+        "required": [
+          "addressLine1",
+          "city",
+          "governorate",
+          "userId"
+        ],
         "type": "object",
         "properties": {
           "userId": {
+            "maximum": 2147483647,
+            "minimum": 1,
             "type": "integer",
             "format": "int32"
           },
           "addressLine1": {
-            "type": "string",
-            "nullable": true
+            "maxLength": 200,
+            "minLength": 0,
+            "type": "string"
           },
           "addressLine2": {
+            "maxLength": 200,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "city": {
-            "type": "string",
-            "nullable": true
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string"
           },
           "governorate": {
-            "type": "string",
-            "nullable": true
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string"
           },
           "area": {
+            "maxLength": 100,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "postalCode": {
+            "maxLength": 10,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           },
@@ -1842,26 +2054,38 @@
         "type": "object",
         "properties": {
           "addressLine1": {
+            "maxLength": 200,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "addressLine2": {
+            "maxLength": 200,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "city": {
+            "maxLength": 100,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "governorate": {
+            "maxLength": 100,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "area": {
+            "maxLength": 100,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "postalCode": {
+            "maxLength": 10,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           },
@@ -1877,6 +2101,10 @@
         "additionalProperties": false
       },
       "CartCreateDTO": {
+        "required": [
+          "sessionId",
+          "userId"
+        ],
         "type": "object",
         "properties": {
           "userId": {
@@ -1884,8 +2112,9 @@
             "format": "int32"
           },
           "sessionId": {
-            "type": "string",
-            "nullable": true
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string"
           },
           "createdAt": {
             "type": "string",
@@ -1896,26 +2125,41 @@
         "additionalProperties": false
       },
       "CartItemCreateDTO": {
+        "required": [
+          "cartId",
+          "productId",
+          "quantity",
+          "unitPrice"
+        ],
         "type": "object",
         "properties": {
           "cartId": {
+            "maximum": 2147483647,
+            "minimum": 1,
             "type": "integer",
             "format": "int32"
           },
           "productId": {
+            "maximum": 2147483647,
+            "minimum": 1,
             "type": "integer",
             "format": "int32"
           },
           "variantId": {
+            "maximum": 2147483647,
+            "minimum": 1,
             "type": "integer",
             "format": "int32",
             "nullable": true
           },
           "quantity": {
+            "maximum": 2147483647,
+            "minimum": 1,
             "type": "integer",
             "format": "int32"
           },
           "unitPrice": {
+            "minimum": 0.01,
             "type": "number",
             "format": "double"
           }
@@ -1923,13 +2167,20 @@
         "additionalProperties": false
       },
       "CartItemUpdateDTO": {
+        "required": [
+          "quantity",
+          "unitPrice"
+        ],
         "type": "object",
         "properties": {
           "quantity": {
+            "maximum": 2147483647,
+            "minimum": 1,
             "type": "integer",
             "format": "int32"
           },
           "unitPrice": {
+            "minimum": 0.01,
             "type": "number",
             "format": "double"
           }
@@ -1940,6 +2191,8 @@
         "type": "object",
         "properties": {
           "sessionId": {
+            "maxLength": 100,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           },
@@ -1957,13 +2210,19 @@
         "additionalProperties": false
       },
       "CategoryCreateDTO": {
+        "required": [
+          "name"
+        ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string",
-            "nullable": true
+            "maxLength": 100,
+            "minLength": 2,
+            "type": "string"
           },
           "description": {
+            "maxLength": 500,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           }
@@ -1971,13 +2230,19 @@
         "additionalProperties": false
       },
       "CategoryUpdateDTO": {
+        "required": [
+          "name"
+        ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string",
-            "nullable": true
+            "maxLength": 100,
+            "minLength": 2,
+            "type": "string"
           },
           "description": {
+            "maxLength": 500,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           },
@@ -1988,21 +2253,32 @@
         "additionalProperties": false
       },
       "CouponCreateDTO": {
+        "required": [
+          "code",
+          "discountType",
+          "discountValue"
+        ],
         "type": "object",
         "properties": {
           "code": {
-            "type": "string",
-            "nullable": true
+            "maxLength": 50,
+            "minLength": 0,
+            "type": "string"
           },
           "description": {
+            "maxLength": 200,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "discountType": {
+            "maximum": 2,
+            "minimum": 1,
             "type": "integer",
             "format": "int32"
           },
           "discountValue": {
+            "minimum": 0.1,
             "type": "number",
             "format": "double"
           },
@@ -2017,6 +2293,8 @@
             "nullable": true
           },
           "usageLimit": {
+            "maximum": 2147483647,
+            "minimum": 1,
             "type": "integer",
             "format": "int32",
             "nullable": true
@@ -2031,15 +2309,20 @@
         "type": "object",
         "properties": {
           "description": {
+            "maxLength": 200,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "discountType": {
+            "maximum": 2,
+            "minimum": 1,
             "type": "integer",
             "format": "int32",
             "nullable": true
           },
           "discountValue": {
+            "minimum": 0.1,
             "type": "number",
             "format": "double",
             "nullable": true
@@ -2055,6 +2338,8 @@
             "nullable": true
           },
           "usageLimit": {
+            "maximum": 2147483647,
+            "minimum": 1,
             "type": "integer",
             "format": "int32",
             "nullable": true
@@ -2067,26 +2352,38 @@
         "additionalProperties": false
       },
       "CreateProductVariantDTO": {
+        "required": [
+          "productId"
+        ],
         "type": "object",
         "properties": {
           "productId": {
+            "maximum": 2147483647,
+            "minimum": 1,
             "type": "integer",
             "format": "int32"
           },
           "variantName": {
+            "maxLength": 100,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "sku": {
+            "maxLength": 50,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "price": {
+            "minimum": 0,
             "type": "number",
             "format": "double",
             "nullable": true
           },
           "stockQuantity": {
+            "maximum": 2147483647,
+            "minimum": 0,
             "type": "integer",
             "format": "int32"
           }
@@ -2094,25 +2391,40 @@
         "additionalProperties": false
       },
       "CreateReviewDTO": {
+        "required": [
+          "productId",
+          "rating",
+          "userId"
+        ],
         "type": "object",
         "properties": {
           "productId": {
+            "maximum": 2147483647,
+            "minimum": 1,
             "type": "integer",
             "format": "int32"
           },
           "userId": {
+            "maximum": 2147483647,
+            "minimum": 1,
             "type": "integer",
             "format": "int32"
           },
           "rating": {
+            "maximum": 5,
+            "minimum": 1,
             "type": "integer",
             "format": "int32"
           },
           "title": {
+            "maxLength": 100,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "comment": {
+            "maxLength": 1000,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           }
@@ -2120,26 +2432,39 @@
         "additionalProperties": false
       },
       "InventoryCreateDTO": {
+        "required": [
+          "productId"
+        ],
         "type": "object",
         "properties": {
           "productId": {
+            "maximum": 2147483647,
+            "minimum": 1,
             "type": "integer",
             "format": "int32"
           },
           "variantId": {
+            "maximum": 2147483647,
+            "minimum": 1,
             "type": "integer",
             "format": "int32",
             "nullable": true
           },
           "quantity": {
+            "maximum": 2147483647,
+            "minimum": 0,
             "type": "integer",
             "format": "int32"
           },
           "reserved": {
+            "maximum": 2147483647,
+            "minimum": 0,
             "type": "integer",
             "format": "int32"
           },
           "warehouse": {
+            "maxLength": 100,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           }
@@ -2150,73 +2475,117 @@
         "type": "object",
         "properties": {
           "productId": {
+            "maximum": 2147483647,
+            "minimum": 1,
             "type": "integer",
             "format": "int32",
             "nullable": true
           },
           "variantId": {
+            "maximum": 2147483647,
+            "minimum": 1,
             "type": "integer",
             "format": "int32",
             "nullable": true
           },
           "quantity": {
+            "maximum": 2147483647,
+            "minimum": 0,
             "type": "integer",
             "format": "int32",
             "nullable": true
           },
           "reserved": {
+            "maximum": 2147483647,
+            "minimum": 0,
             "type": "integer",
             "format": "int32",
             "nullable": true
           },
           "warehouse": {
+            "maxLength": 100,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           }
         },
         "additionalProperties": false
       },
+      "LoginRequestDTO": {
+        "required": [
+          "password",
+          "userNameOrEmail"
+        ],
+        "type": "object",
+        "properties": {
+          "userNameOrEmail": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string"
+          },
+          "password": {
+            "maxLength": 100,
+            "minLength": 8,
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "OrderCreateDTO": {
+        "required": [
+          "items",
+          "userId"
+        ],
         "type": "object",
         "properties": {
           "userId": {
+            "maximum": 2147483647,
+            "minimum": 1,
             "type": "integer",
             "format": "int32"
           },
           "discount": {
+            "minimum": 0,
             "type": "number",
             "format": "double"
           },
           "shipping": {
+            "minimum": 0,
             "type": "number",
             "format": "double"
           },
           "items": {
+            "minItems": 1,
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/OrderItemCreateDTO"
-            },
-            "nullable": true
+            }
           }
         },
         "additionalProperties": false
       },
       "OrderItemCreateDTO": {
+        "required": [
+          "productId",
+          "quantity",
+          "unitPrice"
+        ],
         "type": "object",
         "properties": {
-          "orderId": {
-            "type": "integer",
-            "format": "int32"
-          },
           "productId": {
+            "maximum": 2147483647,
+            "minimum": 1,
             "type": "integer",
             "format": "int32"
           },
           "quantity": {
+            "maximum": 2147483647,
+            "minimum": 1,
             "type": "integer",
             "format": "int32"
           },
           "unitPrice": {
+            "minimum": 0.1,
             "type": "number",
             "format": "double"
           }
@@ -2227,16 +2596,21 @@
         "type": "object",
         "properties": {
           "productId": {
+            "maximum": 2147483647,
+            "minimum": 1,
             "type": "integer",
             "format": "int32",
             "nullable": true
           },
           "quantity": {
+            "maximum": 2147483647,
+            "minimum": 1,
             "type": "integer",
             "format": "int32",
             "nullable": true
           },
           "unitPrice": {
+            "minimum": 0.1,
             "type": "number",
             "format": "double",
             "nullable": true
@@ -2245,17 +2619,24 @@
         "additionalProperties": false
       },
       "OrderUpdateDTO": {
+        "required": [
+          "status"
+        ],
         "type": "object",
         "properties": {
           "total": {
+            "minimum": 0,
             "type": "number",
             "format": "double"
           },
           "discount": {
+            "minimum": 0,
             "type": "number",
             "format": "double"
           },
           "status": {
+            "maximum": 10,
+            "minimum": 0,
             "type": "integer",
             "format": "int32"
           }
@@ -2263,25 +2644,39 @@
         "additionalProperties": false
       },
       "PaymentCreateDTO": {
+        "required": [
+          "amount",
+          "orderId",
+          "paymentStatus"
+        ],
         "type": "object",
         "properties": {
           "orderId": {
+            "maximum": 2147483647,
+            "minimum": 1,
             "type": "integer",
             "format": "int32"
           },
           "amount": {
+            "minimum": 0.01,
             "type": "number",
             "format": "double"
           },
           "provider": {
+            "maxLength": 100,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "paymentIntentId": {
+            "maxLength": 200,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "paymentStatus": {
+            "maximum": 2,
+            "minimum": 0,
             "type": "integer",
             "format": "int32"
           }
@@ -2289,9 +2684,14 @@
         "additionalProperties": false
       },
       "PaymentUpdateDTO": {
+        "required": [
+          "status"
+        ],
         "type": "object",
         "properties": {
           "status": {
+            "maximum": 2,
+            "minimum": 0,
             "type": "integer",
             "format": "int32"
           },
@@ -2304,25 +2704,36 @@
         "additionalProperties": false
       },
       "ProductCreateDTO": {
+        "required": [
+          "categoryId",
+          "name",
+          "price",
+          "stockQuantity"
+        ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string",
-            "nullable": true
+            "minLength": 3,
+            "type": "string"
           },
           "description": {
             "type": "string",
             "nullable": true
           },
           "price": {
+            "minimum": 0.1,
             "type": "number",
             "format": "double"
           },
           "stockQuantity": {
+            "maximum": 2147483647,
+            "minimum": 0,
             "type": "integer",
             "format": "int32"
           },
           "categoryId": {
+            "maximum": 2147483647,
+            "minimum": 1,
             "type": "integer",
             "format": "int32"
           }
@@ -2337,6 +2748,8 @@
             "nullable": true
           },
           "sortOrder": {
+            "maximum": 2147483647,
+            "minimum": 0,
             "type": "integer",
             "format": "int32",
             "nullable": true
@@ -2345,17 +2758,22 @@
         "additionalProperties": false
       },
       "ProductUpdateDTO": {
+        "required": [
+          "name",
+          "price"
+        ],
         "type": "object",
         "properties": {
           "name": {
-            "type": "string",
-            "nullable": true
+            "minLength": 3,
+            "type": "string"
           },
           "description": {
             "type": "string",
             "nullable": true
           },
           "price": {
+            "minimum": 0.1,
             "type": "number",
             "format": "double"
           },
@@ -2365,23 +2783,67 @@
         },
         "additionalProperties": false
       },
+      "RegisterRequestDTO": {
+        "required": [
+          "confirmPassword",
+          "email",
+          "fullName",
+          "password",
+          "userName"
+        ],
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string"
+          },
+          "userName": {
+            "maxLength": 50,
+            "minLength": 3,
+            "type": "string"
+          },
+          "email": {
+            "minLength": 1,
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "maxLength": 100,
+            "minLength": 8,
+            "type": "string"
+          },
+          "confirmPassword": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "UpdateProductVariantDTO": {
         "type": "object",
         "properties": {
           "variantName": {
+            "maxLength": 100,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "sku": {
+            "maxLength": 50,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "price": {
+            "minimum": 0,
             "type": "number",
             "format": "double",
             "nullable": true
           },
           "stockQuantity": {
+            "maximum": 2147483647,
+            "minimum": 0,
             "type": "integer",
             "format": "int32",
             "nullable": true
@@ -2397,20 +2859,80 @@
         "type": "object",
         "properties": {
           "rating": {
+            "maximum": 5,
+            "minimum": 1,
             "type": "integer",
             "format": "int32",
             "nullable": true
           },
           "title": {
+            "maxLength": 100,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "comment": {
+            "maxLength": 1000,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "approved": {
             "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UserCreateDTO": {
+        "required": [
+          "email",
+          "fullName"
+        ],
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string"
+          },
+          "email": {
+            "minLength": 1,
+            "type": "string",
+            "format": "email"
+          },
+          "phoneNumber": {
+            "type": "string",
+            "format": "tel",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UserUpdateDTO": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string",
+            "nullable": true
+          },
+          "phoneNumber": {
+            "type": "string",
+            "format": "tel",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
             "nullable": true
           }
         },

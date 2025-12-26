@@ -41,6 +41,7 @@ namespace Ecom.Service.Implementations
         public async Task<CartItemResponseDTO> GetByIdAsync(int id)
         {
             var cartItem = await _unitOfWork.CartItems.GetByIdAsync(id);
+            var product = await _unitOfWork.Products.GetByIdAsync(cartItem.ProductId);
 
             if (cartItem == null)
                 return null;
@@ -50,7 +51,7 @@ namespace Ecom.Service.Implementations
                 CartId = cartItem.CartId,
                 ProductId = cartItem.ProductId,
                 VariantId = cartItem.VariantId,
-                ProductName = cartItem.Product.Name,
+                ProductName = product.Name,
                 Quantity = cartItem.Quantity,
                 UnitPrice = cartItem.UnitPrice,
                 Id = cartItem.Id,

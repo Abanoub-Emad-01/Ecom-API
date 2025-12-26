@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.Extensions.Configuration;
+using Microsoft.IdentityModel.Tokens;
 using System;
 using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
@@ -63,50 +64,60 @@ namespace Ecom.Service.Implementations
         public async Task<LoginResponseDTO> LoginAsync(LoginRequestDTO dto)
         {
             ApplicationUser userFromDb = await _userManager.FindByNameAsync(dto.UserNameOrEmail);
-            if(userFromDb == null || !userFromDb.IsActive || userFromDb.IsDeleted)
-                throw new Exception("Invalid credentials.");
 
-            bool found = await _userManager.ChangePasswordAsync(
-                userFromDb,
-                dto.Password
-                );
-
-            if (found == true)
+            if (userFromDb != null)
             {
+                bool found = await _userManager.CheckPasswordAsync(userFromDb, dto.Password);
 
+                if (found == true)
+                {
+                    List<Claim> userClaims = new List<Claim>();
+
+                    #region Add Claims to Claims List for Token
+
+                    userClaims.Add(new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()));
+                    userClaims.Add(new Claim(ClaimTypes.NameIdentifier, userFromDb.Id));
+                    userClaims.Add(new Claim(ClaimTypes.Name, userFromDb.UserName));
+
+                    var userRoles = await _userManager.GetRolesAsync(userFromDb);
+                    foreach (var role in userRoles)
+                    {
+                        userClaims.Add(new Claim(ClaimTypes.Role, role));
+                    }
+
+                    #endregion
+
+                    #region Signature Token 
+                    var signInKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["JWT:Key"]));
+                    SigningCredentials signingCred = new SigningCredentials(signInKey, SecurityAlgorithms.HmacSha256);
+                    #endregion
+
+                    #region Design Token
+                    JwtSecurityToken myToken = new JwtSecurityToken
+                        (
+                        audience: _configuration["JWT:Audience"],
+                        issuer: _configuration["JWT:Issuer"],
+                        expires: DateTime.UtcNow.AddDays(
+                            Convert.ToDouble(_configuration["JWT:DurationInDays"])),
+                        claims: userClaims,
+                        signingCredentials: signingCred
+                        );
+                    #endregion
+
+                    #region Generate Token Response 
+                    return new LoginResponseDTO
+                        {
+                            Token = new JwtSecurityTokenHandler().WriteToken(myToken),
+                            Expiration = myToken.ValidTo,
+                            UserId = userFromDb.Id,
+                            UserName = userFromDb.UserName,
+                            Email = userFromDb.Email
+                        };
+                    #endregion
+
+                }
             }
-
-            #region GenerateJwtToken
-
-
-            #endregion
-
-
-
-            return new LoginResponseDTO
-            {
-                Token = token,
-                UserId = userFromDb.Id,
-                UserName = userFromDb.UserName,
-                Email = userFromDb.Email
-            };
-
-
+            throw new Exception("Invalid username or password");
         }
-
-        private string GenerateJwtToken(ApplicationUser user)
-        {
-            var user_claims = new List<Claim>();
-
-            user_claims.Add(new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()));
-            user_claims.Add(new Claim(ClaimTypes.NameIdentifier,userfromd));
-
-
-
-
-        }
-
-
-
     }
 }

@@ -21,18 +21,19 @@ namespace Ecom.API.Extensions
 
             // Register Services
             services.AddScoped<ICategoryService, CategoryService>();
-            //services.AddScoped<IProductService, ProductService>();
-            //services.AddScoped<IOrderService, OrderService>();
-            //services.AddScoped<IUserService, UserService>();
-            //services.AddScoped<ICartService, CartService>();
-            //services.AddScoped<IPaymentService, PaymentService>();
-            //services.AddScoped<IReviewService, ReviewService>();
-            //services.AddScoped<ICouponService, CouponService>();
-            //services.AddScoped<IInventoryService, InventoryService>();
-            //services.AddScoped<IAddressService, AddressService>();
-            //services.AddScoped<IProductVariantService, ProductVariantService>();
-            //services.AddScoped<IProductImageService, ProductImageService>();
-            //services.AddScoped<IProductCategoryService, ProductCategoryService>();
+            services.AddScoped<IAccountService, AccountService>();
+            services.AddScoped<IProductService, ProductService>();
+            services.AddScoped<IOrderService, OrderService>();
+            services.AddScoped<IUserService, UserService>();
+            services.AddScoped<ICartService, CartService>();
+            services.AddScoped<ICartItemService, CartItemService>();
+            services.AddScoped<IPaymentService, PaymentService>();
+            services.AddScoped<IReviewService, ReviewService>();
+            services.AddScoped<ICouponService, CouponService>();
+            services.AddScoped<IInventoryService, InventoryService>();
+            services.AddScoped<IAddressService, AddressService>();
+            services.AddScoped<IProductVariantService, ProductVariantService>();
+            services.AddScoped<IProductImageService, ProductImageService>();
 
             return services;
         }

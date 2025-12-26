@@ -36,7 +36,13 @@ namespace Ecom.API.Controllers
         public async Task<IActionResult> Create(CouponCreateDTO dto)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+                return BadRequest(new
+                {
+                    errors = ModelState.Values
+                        .SelectMany(x => x.Errors)
+                        .Select(e => e.ErrorMessage)
+                });
+
             var newCoupon = await _couponService.CreateAsync(dto);
             return CreatedAtAction(nameof(GetById), new { id = newCoupon.Id }, newCoupon);
         }
@@ -44,6 +50,12 @@ namespace Ecom.API.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, CouponUpdateDTO dto)
         {
+            if (!ModelState.IsValid)
+                return BadRequest(new
+                {
+                    errors = ModelState.Values.SelectMany(x => x.Errors).Select(e => e.ErrorMessage)
+                });
+
             var updatedCoupon = await _couponService.UpdateAsync(id, dto);
             if (updatedCoupon == null)
                 return NotFound(new { Message = "Coupon not found" });

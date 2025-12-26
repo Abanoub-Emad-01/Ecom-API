@@ -33,24 +33,41 @@ namespace Ecom.API.Controllers
         public async Task<IActionResult> Create(AddressCreateDTO dto)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+                return BadRequest(new
+                {
+                    errors = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage)
+                });
+
             var N_address = await _addressService.CreateAsync(dto);
+
             return CreatedAtAction(nameof(GetById), new { id = N_address.Id }, N_address);
         }
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, AddressUpdateDTO dto)
         {
+            if (!ModelState.IsValid)
+                return BadRequest(new
+                {
+                    errors = ModelState.Values
+                                       .SelectMany(v => v.Errors)
+                                       .Select(e => e.ErrorMessage)
+                });
+
             var updatedAddress = await _addressService.UpdateAsync(id, dto);
+
             if (updatedAddress == null)
                 return NotFound(new { Message = "Address not found" });
+
             return Ok(updatedAddress);
         }
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
             var result = await _addressService.DeleteAsync(id);
+
             if (!result)
                 return NotFound(new { Message = "Address not found" });
+
             return Ok(new { Message = "Address deleted successfully" });
         }
     }

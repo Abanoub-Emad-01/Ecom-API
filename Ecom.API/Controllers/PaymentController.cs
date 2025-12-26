@@ -33,13 +33,24 @@ namespace Ecom.API.Controllers
         public async Task<IActionResult> Create(PaymentCreateDTO dto)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);
-            var N_payment = await _paymentService.CreateAsync(dto);
-            return CreatedAtAction(nameof(GetById), new { id = N_payment.Id }, N_payment);
+                return BadRequest(new
+                {
+                    errors = ModelState.Values.SelectMany(x => x.Errors).Select(e => e.ErrorMessage)
+                });
+
+            var newPayment = await _paymentService.CreateAsync(dto);
+            return CreatedAtAction(nameof(GetById), new { id = newPayment.Id }, newPayment);
+
         }
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, PaymentUpdateDTO dto)
         {
+            if (!ModelState.IsValid)
+                return BadRequest(new
+                {
+                    errors = ModelState.Values.SelectMany(x => x.Errors).Select(e => e.ErrorMessage)
+                });
+
             var updatedPayment = await _paymentService.UpdateAsync(id, dto);
             if (updatedPayment == null)
                 return NotFound(new { Message = "Payment not found" });

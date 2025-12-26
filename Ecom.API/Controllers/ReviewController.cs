@@ -46,7 +46,10 @@ namespace Ecom.API.Controllers
         public async Task<IActionResult> Create([FromBody] CreateReviewDTO dto)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+                return BadRequest(new
+                {
+                    errors = ModelState.Values.SelectMany(x => x.Errors).Select(e => e.ErrorMessage)
+                });
 
             var createdReview = await _reviewService.CreateAsync(dto);
             return CreatedAtAction(nameof(GetById), new { id = createdReview.Id }, createdReview);
@@ -56,12 +59,15 @@ namespace Ecom.API.Controllers
         public async Task<IActionResult> Update(int id, [FromBody] UpdateReviewDTO dto)
         {
             if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+                return BadRequest(new
+                {
+                    errors = ModelState.Values.SelectMany(x => x.Errors).Select(e => e.ErrorMessage)
+                });
 
             var updatedReview = await _reviewService.UpdateAsync(id, dto);
 
             if (updatedReview == null)
-                return NotFound($"Review With ID {id} IS Not Found");
+                return NotFound(new { Message = $"Review With ID {id} IS Not Found" });
 
             return Ok(updatedReview);
         }
